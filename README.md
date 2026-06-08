@@ -128,4 +128,4 @@ MIT
 
 
 ## 页面展示
-![](https://github.com/23jdd/Note/blob/master/display.png)
+![](https://github.com/23jdd/Note/blob/main/display.png)
