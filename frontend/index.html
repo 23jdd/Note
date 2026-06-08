@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <link rel="icon" type="image/svg+xml" href="/wails.png"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="/style.css"/>
+    <title>笔记应用</title>
+</head>
+<body>
+<div id="app">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1 class="app-title">笔记</h1>
+            <button class="btn btn-primary btn-new-note" id="btnNewNote" title="新建笔记">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>新建笔记</span>
+            </button>
+        </div>
+        <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="搜索笔记..." autocomplete="off"/>
+            <button class="btn-search-clear hidden" id="btnSearchClear" title="清除搜索">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <nav class="group-list" id="groupList"></nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-secondary" id="btnAddGroup" title="添加分组">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>添加分组</span>
+            </button>
+            <button class="btn btn-secondary" id="btnSettings" title="主题设置" style="margin-top:6px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <span>主题设置</span>
+            </button>
+        </div>
+    </aside>
+    <main class="main-content" id="mainContent">
+        <div class="empty-state" id="emptyState">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.3">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <p>还没有笔记</p>
+            <p class="empty-hint">点击"新建笔记"开始</p>
+        </div>
+        <div class="note-list hidden" id="noteList"></div>
+        <div class="note-editor hidden" id="noteEditor">
+            <div class="editor-toolbar">
+                <button class="btn btn-icon" id="btnBack" title="返回列表">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                </button>
+                <div class="editor-toolbar-spacer"></div>
+                <div class="btn-group">
+                    <button class="btn btn-tool active" id="btnSplit" title="分栏模式">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="12" y1="3" x2="12" y2="21"></line>
+                        </svg>
+                    </button>
+                    <button class="btn btn-tool" id="btnPreview" title="预览模式">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <button class="btn btn-icon btn-danger" id="btnDelete" title="删除笔记">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="editor-toolbar formatting-toolbar hidden" id="formatToolbar">
+                <button class="btn btn-icon btn-fmt" id="btnBold" title="加粗 (Ctrl+B)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/><path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z"/>
+                    </svg>
+                </button>
+                <button class="btn btn-icon btn-fmt" id="btnItalic" title="斜体 (Ctrl+I)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="19" y1="4" x2="10" y2="4"/><line x1="14" y1="20" x2="5" y2="20"/><line x1="15" y1="4" x2="9" y2="20"/>
+                    </svg>
+                </button>
+                <button class="btn btn-icon btn-fmt" id="btnStrike" title="删除线">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <path d="M17.3 4.9c-2.3-.6-4.4-1-6.2-.9-2.7 0-5.3.7-5.3 3.6 0 1.5 1.8 3.3 3.6 3.9h.2m8.2 3.7c.3 1.1.1 2.2-.8 3.1-1.5 1.9-4.3 2.6-6.8 1.7"/><line x1="4" y1="12" x2="20" y2="12"/>
+                    </svg>
+                </button>
+                <span class="fmt-sep"></span>
+                <button class="btn btn-icon btn-fmt" id="btnHeading" title="标题">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <path d="M6 4v16"/><path d="M18 4v16"/><line x1="6" y1="10" x2="18" y2="10"/>
+                    </svg>
+                </button>
+                <button class="btn btn-icon btn-fmt" id="btnListUl" title="无序列表">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="4" y1="6" x2="4.01" y2="6"/><line x1="4" y1="12" x2="4.01" y2="12"/><line x1="4" y1="18" x2="4.01" y2="18"/>
+                    </svg>
+                </button>
+                <button class="btn btn-icon btn-fmt" id="btnListOl" title="有序列表">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><circle cx="5" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="5" cy="18" r="1.5" fill="currentColor" stroke="none"/>
+                    </svg>
+                </button>
+                <button class="btn btn-icon btn-fmt" id="btnQuote" title="引用">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4"/>
+                    </svg>
+                </button>
+                <span class="fmt-sep"></span>
+                <span class="color-btn-wrapper">
+                    <button class="btn btn-icon btn-fmt" id="btnFontColor" title="字体颜色">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M12 2l7 19h-3.5l-1.5-4h-4l-1.5 4H5L12 2z"/><line x1="12" y1="22" x2="12" y2="18" stroke-width="3"/>
+                        </svg>
+                        <span class="color-indicator" id="fontColorIndicator"></span>
+                    </button>
+                    <div class="color-dropdown hidden" id="colorDropdown">
+                        <div class="color-dropdown-grid">
+                        </div>
+                        <div class="color-dropdown-custom">
+                            <button class="btn btn-cancel" id="colorDropdownCustom" style="width:100%;font-size:11px;">自定义...</button>
+                        </div>
+                    </div>
+                </span>
+                <input type="color" class="hidden" id="fontColorInput" value="#e2e8f0"/>
+                <span class="fmt-sep"></span>
+                <span class="size-btn-wrapper">
+                    <button class="btn btn-icon btn-fmt" id="btnFontSize" title="字体大小">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>
+                        </svg>
+                        <span class="size-indicator" id="fontSizeIndicator"></span>
+                    </button>
+                    <div class="size-dropdown hidden" id="sizeDropdown">
+                        <div class="size-dropdown-grid">
+                            <button class="size-dropdown-item" data-size="12px">12px</button>
+                            <button class="size-dropdown-item" data-size="14px">14px</button>
+                            <button class="size-dropdown-item" data-size="16px">16px</button>
+                            <button class="size-dropdown-item" data-size="18px">18px</button>
+                            <button class="size-dropdown-item" data-size="20px">20px</button>
+                            <button class="size-dropdown-item" data-size="24px">24px</button>
+                            <button class="size-dropdown-item" data-size="28px">28px</button>
+                            <button class="size-dropdown-item" data-size="36px">36px</button>
+                        </div>
+                    </div>
+                </span>
+                <span class="fmt-sep"></span>
+                <button class="btn btn-icon btn-fmt" id="btnCode" title="代码块">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                </button>
+                <button class="btn btn-icon btn-fmt" id="btnLink" title="链接">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                    </svg>
+                </button>
+                <button class="btn btn-icon btn-fmt" id="btnHr" title="分割线">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                        <line x1="4" y1="12" x2="20" y2="12"/><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="editor-body">
+                <input type="text" class="editor-title" id="editorTitle" placeholder="笔记标题..."/>
+                <div class="editor-meta">
+                    <select class="editor-group" id="editorGroup">
+                        <option value="通用">通用</option>
+                    </select>
+                    <div class="editor-meta-right">
+                        <button class="btn btn-tool btn-image" id="btnImage" title="添加图片">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </button>
+                        <input type="file" id="imageInput" class="hidden" accept="image/*"/>
+                        <span class="editor-date" id="editorDate"></span>
+                    </div>
+                </div>
+                <div class="editor-image-preview hidden" id="editorImagePreview">
+                    <img id="editorImage" alt="笔记图片"/>
+                    <button class="btn-remove-image" id="btnRemoveImage" title="移除图片">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="editor-content-area">
+                    <textarea class="editor-textarea" id="editorContent" placeholder="使用 Markdown 编写笔记..."></textarea>
+                    <div class="editor-preview markdown-body hidden" id="editorPreview"></div>
+                </div>
+            </div>
+            <div class="editor-footer">
+                <button class="btn btn-primary btn-save" id="btnSave">保存</button>
+            </div>
+        </div>
+    </main>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

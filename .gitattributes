@@ -1,0 +1,61 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Go
+*.go text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf
+
+# JavaScript / TypeScript
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.ts text eol=lf
+*.mts text eol=lf
+*.cts text eol=lf
+*.json text eol=lf
+*.jsonc text eol=lf
+
+# CSS
+*.css text eol=lf
+
+# HTML
+*.html text eol=lf
+
+# Build / config files
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.cfg text eol=lf
+Makefile text eol=lf
+Taskfile.yml text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+# Windows-specific
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.manifest text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.icns binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.eot binary
+*.car binary
+*.db binary
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.pbxproj binary
+*.storyboard binary
+*.gradle binary

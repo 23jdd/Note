@@ -1,0 +1,9 @@
+.idea
+.task
+bin
+frontend/dist
+frontend/node_modules
+build
+app.exe
+app.exe.lnk
+notes.db
